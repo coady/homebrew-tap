@@ -14,6 +14,8 @@ jobs:
   ubuntu:
     runs-on: ubuntu-latest
     container: homebrew/brew
+    env:
+      HOME: /home/linuxbrew
     steps:
     - run: ln -s openjdk@21 $(brew --prefix)/opt/temurin
     - run: HOMEBREW_JDK=$(brew --prefix)/opt/temurin/libexec brew install -v coady/tap/pylucene

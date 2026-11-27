@@ -9,6 +9,7 @@ class Pylucene < Formula
   depends_on "python"
 
   def install
+    ENV.delete("CI")  # gradle enables ErrorProne with -Werror on CI
     ENV["JCC_JDK"] = ENV.fetch("HOMEBREW_JDK", Language::Java.java_home("21"))
     ENV["NO_SHARED"] = "1"
     ENV.deparallelize  # the jars must be built serially
